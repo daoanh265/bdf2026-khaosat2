@@ -1,0 +1,1758 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#FF6B9D" />
+<title>Khảo sát Phụ nữ Kinh doanh số tại Việt Nam — BDF 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<style>
+  :root{
+    --bg-1:#FFF5F7; --bg-2:#FFE8E1; --bg-3:#F5E8FF;
+    --card:#FFFFFF; --card-soft:#FFF8FB;
+    --primary:#E94B8A; --primary-dark:#C73674; --primary-soft:#FFE0EC;
+    --accent:#FFB088; --accent-soft:#FFEEDF;
+    --lavender:#B8A6D9; --lavender-soft:#EBE4F7;
+    --gold:#E6B547;
+    --success:#7AC4A2; --success-soft:#E0F4EB;
+    --text:#2D2438; --text-soft:#6B5F73; --text-mute:#9D90A5;
+    --border:#F4DDE7; --border-strong:#E9C5D6;
+    --shadow-sm:0 2px 8px rgba(233,75,138,0.06);
+    --shadow:0 12px 40px rgba(233,75,138,0.10), 0 4px 12px rgba(45,36,56,0.04);
+    --shadow-lg:0 24px 60px rgba(233,75,138,0.14);
+    --radius:18px; --radius-sm:12px; --radius-lg:24px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Be Vietnam Pro","Helvetica Neue",Arial,sans-serif;
+    color:var(--text); line-height:1.55; font-size:16px;
+    background:
+      radial-gradient(1200px 700px at 10% -10%, #FFE0EC 0%, transparent 60%),
+      radial-gradient(1100px 800px at 110% 10%, #FFE6D6 0%, transparent 55%),
+      radial-gradient(900px 700px at 50% 110%, #EFE3FB 0%, transparent 60%),
+      linear-gradient(180deg, #FFF8FB 0%, #FFF1F4 100%);
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* decorative blobs */
+  .deco{position:fixed; pointer-events:none; z-index:0; opacity:.55}
+  .deco.b1{top:-80px; left:-80px; width:280px; height:280px;
+    background:radial-gradient(circle at 30% 30%, #FFC9DE 0%, transparent 70%); filter:blur(10px)}
+  .deco.b2{bottom:-100px; right:-100px; width:340px; height:340px;
+    background:radial-gradient(circle at 70% 70%, #FFD9C1 0%, transparent 70%); filter:blur(10px)}
+  .deco.b3{top:40%; right:-60px; width:200px; height:200px;
+    background:radial-gradient(circle at 50% 50%, #E0D2F5 0%, transparent 70%); filter:blur(8px)}
+
+  .app{position:relative; z-index:1; max-width:880px; margin:0 auto; padding:24px 18px 80px}
+
+  /* Header */
+  .topbar{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:18px}
+  .brand{display:flex; align-items:center; gap:10px}
+  .brand-mark{
+    width:42px; height:42px; border-radius:14px;
+    background:linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    display:flex; align-items:center; justify-content:center; color:#fff; font-weight:800;
+    box-shadow:var(--shadow-sm);
+    font-family:"Quicksand",sans-serif; font-size:20px;
+  }
+  .brand-text{font-family:"Quicksand",sans-serif; font-weight:700; color:var(--text); font-size:15px; line-height:1.1}
+  .brand-text small{display:block; font-weight:500; color:var(--text-soft); font-size:11.5px; letter-spacing:.4px; text-transform:uppercase}
+
+  .pill{
+    display:inline-flex; align-items:center; gap:6px;
+    background:#fff; border:1px solid var(--border); color:var(--text-soft);
+    padding:6px 12px; border-radius:999px; font-size:12.5px; font-weight:500;
+    box-shadow:var(--shadow-sm);
+  }
+  .pill .dot{width:8px; height:8px; border-radius:50%; background:var(--success)}
+
+  /* Progress */
+  .progress-wrap{margin:8px 0 20px}
+  .progress{
+    height:10px; background:#FFE6EE; border-radius:999px; overflow:hidden;
+    box-shadow:inset 0 1px 3px rgba(233,75,138,0.10);
+  }
+  .progress > span{
+    display:block; height:100%; width:0%;
+    background:linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius:999px; transition:width .5s cubic-bezier(.2,.7,.2,1);
+    box-shadow:0 0 10px rgba(255,107,157,.5);
+  }
+  .progress-meta{display:flex; justify-content:space-between; font-size:12.5px; color:var(--text-soft); margin-top:8px; font-weight:500}
+  .progress-meta b{color:var(--primary); font-weight:700}
+
+  /* Card */
+  .card{
+    background:var(--card); border-radius:var(--radius-lg);
+    box-shadow:var(--shadow); padding:28px 26px;
+    border:1px solid #FBE9F1;
+  }
+  @media(min-width:640px){ .card{padding:36px 34px} }
+
+  .section-tag{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--primary-soft); color:var(--primary-dark);
+    padding:5px 12px; border-radius:999px;
+    font-weight:600; font-size:12px; letter-spacing:.6px; text-transform:uppercase;
+    margin-bottom:10px;
+  }
+  .section-tag .emoji{font-size:14px}
+  .step-title{font-family:"Quicksand",sans-serif; font-size:26px; font-weight:700; margin:0 0 6px; color:var(--text); letter-spacing:-.01em}
+  @media(min-width:640px){ .step-title{font-size:30px} }
+  .step-sub{color:var(--text-soft); margin:0 0 22px; font-size:15px}
+
+  .hint{
+    background:var(--accent-soft); border-left:4px solid var(--accent);
+    border-radius:10px; padding:10px 14px; margin:0 0 18px;
+    color:#7A4623; font-size:13.5px; line-height:1.5;
+  }
+  .hint b{color:#6A3814}
+
+  /* Question */
+  .q{margin:18px 0 22px}
+  .q-num{display:inline-flex; min-width:34px; height:24px; padding:0 8px;
+    background:var(--lavender-soft); color:#5A4683; border-radius:8px;
+    font-weight:700; font-size:12.5px; align-items:center; justify-content:center;
+    margin-right:8px; letter-spacing:.3px}
+  .q-label{font-weight:600; color:var(--text); font-size:15.5px; line-height:1.45}
+  .q-help{color:var(--text-soft); font-size:13px; margin-top:4px; line-height:1.5; font-style:italic}
+  .required{color:var(--primary); font-weight:700}
+
+  /* Choices */
+  .choices{display:flex; flex-direction:column; gap:8px; margin-top:12px}
+  .choice{
+    display:flex; align-items:flex-start; gap:10px;
+    padding:12px 14px; border:1.5px solid var(--border);
+    border-radius:14px; background:var(--card-soft);
+    cursor:pointer; transition:all .15s ease;
+    font-size:14.5px; color:var(--text); line-height:1.45;
+    user-select:none;
+  }
+  .choice:hover{border-color:var(--primary); background:#FFF4F8; transform:translateY(-1px)}
+  .choice input{margin:3px 2px 0 0; accent-color:var(--primary); cursor:pointer; flex-shrink:0}
+  .choice .other-input{
+    margin-left:8px; padding:6px 10px; border:1px dashed var(--border-strong);
+    border-radius:8px; font-size:13.5px; font-family:inherit; outline:none;
+    background:#fff; flex:1; min-width:140px;
+  }
+  .choice .other-input:focus{border-color:var(--primary); border-style:solid}
+  .choice.selected{border-color:var(--primary); background:linear-gradient(135deg, #FFF1F7 0%, #FFF8FB 100%);
+    box-shadow:0 4px 14px rgba(233,75,138,.10)}
+
+  /* Scale buttons */
+  .scale-wrap{margin-top:12px}
+  .scale-labels{display:flex; justify-content:space-between; font-size:12.5px; color:var(--text-soft); margin-bottom:8px; gap:8px}
+  .scale-labels span:first-child{text-align:left}
+  .scale-labels span:last-child{text-align:right}
+  .scale{
+    display:grid; gap:6px;
+    grid-template-columns:repeat(var(--n,5), 1fr);
+  }
+  .scale button{
+    border:1.5px solid var(--border); background:#fff; color:var(--text);
+    padding:10px 0; border-radius:12px; font-weight:700; font-size:15px;
+    cursor:pointer; transition:all .12s ease; font-family:inherit;
+    min-height:44px;
+  }
+  .scale button:hover{border-color:var(--primary); color:var(--primary)}
+  .scale button.on{
+    background:linear-gradient(135deg, var(--primary) 0%, #FF6B9D 100%);
+    color:#fff; border-color:transparent;
+    box-shadow:0 6px 16px rgba(233,75,138,.30);
+    transform:translateY(-1px);
+  }
+
+  /* Text input */
+  .input, .textarea{
+    width:100%; padding:12px 14px; border:1.5px solid var(--border);
+    border-radius:12px; font-size:15px; font-family:inherit; color:var(--text);
+    background:#FFFCFD; outline:none; transition:border .15s ease;
+  }
+  .input:focus, .textarea:focus{border-color:var(--primary); background:#fff}
+  .textarea{min-height:80px; resize:vertical}
+  .input-prefix{position:relative}
+  .input-prefix .input{padding-right:42px}
+  .input-prefix .suffix{position:absolute; right:14px; top:50%; transform:translateY(-50%);
+    color:var(--text-soft); font-size:13.5px; pointer-events:none; font-weight:500}
+
+  /* Matrix */
+  .matrix{margin-top:12px}
+  .matrix-legend{
+    background:var(--lavender-soft); color:#3F2E66; border-radius:12px;
+    padding:10px 14px; margin-bottom:14px; font-size:13.5px; line-height:1.6;
+  }
+  .matrix-legend b{color:#2E2050}
+  .matrix-row{
+    display:grid; grid-template-columns:1fr; gap:10px; padding:12px 0;
+    border-bottom:1px dashed var(--border);
+  }
+  .matrix-row:last-child{border-bottom:none}
+  .matrix-row-label{font-size:14.5px; color:var(--text); font-weight:600}
+  .matrix-row .scale button{padding:9px 0; font-size:14px; min-height:40px}
+
+  /* Footer / nav */
+  .nav{display:flex; gap:12px; margin-top:24px; align-items:center; justify-content:space-between}
+  .btn{
+    border:none; cursor:pointer; padding:14px 24px;
+    border-radius:14px; font-weight:700; font-size:15px;
+    font-family:inherit; transition:all .15s ease;
+    display:inline-flex; align-items:center; gap:8px; justify-content:center;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg, var(--primary) 0%, #FF7AAA 100%);
+    color:#fff; box-shadow:0 10px 24px rgba(233,75,138,.30);
+  }
+  .btn-primary:hover{transform:translateY(-1px); box-shadow:0 14px 30px rgba(233,75,138,.36)}
+  .btn-primary:disabled{opacity:.5; cursor:not-allowed; box-shadow:none; transform:none}
+  .btn-ghost{
+    background:#fff; color:var(--text-soft); border:1.5px solid var(--border);
+  }
+  .btn-ghost:hover{border-color:var(--primary); color:var(--primary)}
+  .btn-large{padding:16px 32px; font-size:16px; border-radius:16px}
+
+  /* Welcome / final */
+  .hero{
+    text-align:center; padding:34px 10px 18px;
+  }
+  .hero-mark{
+    width:96px; height:96px; margin:0 auto 18px; border-radius:32px;
+    background:linear-gradient(135deg, var(--primary), var(--accent));
+    display:flex; align-items:center; justify-content:center;
+    font-size:46px; color:#fff;
+    box-shadow:0 18px 40px rgba(233,75,138,.35);
+    animation:float 3.6s ease-in-out infinite;
+  }
+  @keyframes float{ 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+  .hero h1{
+    font-family:"Quicksand",sans-serif; font-size:30px; font-weight:700;
+    margin:0 0 10px; color:var(--text); letter-spacing:-.02em;
+  }
+  @media(min-width:640px){ .hero h1{font-size:36px} }
+  .hero-lead{color:var(--text-soft); font-size:16px; max-width:580px; margin:0 auto 22px; line-height:1.65}
+
+  .features{
+    display:grid; gap:12px; grid-template-columns:1fr; margin:22px 0 28px; text-align:left;
+  }
+  @media(min-width:640px){ .features{grid-template-columns:repeat(3, 1fr)} }
+  .feature{
+    background:linear-gradient(135deg, #FFF6FA 0%, #FFFFFF 100%);
+    border:1px solid var(--border);
+    padding:16px; border-radius:16px;
+  }
+  .feature .icon{font-size:24px; margin-bottom:6px}
+  .feature b{display:block; color:var(--text); font-size:14.5px; margin-bottom:2px; font-weight:700}
+  .feature span{color:var(--text-soft); font-size:13px; line-height:1.5}
+
+  .check-list{
+    list-style:none; padding:0; margin:18px 0; display:grid; gap:8px;
+    max-width:520px; margin-left:auto; margin-right:auto; text-align:left;
+  }
+  .check-list li{
+    padding:10px 14px; background:#FFF6FA; border-radius:12px;
+    color:var(--text); font-size:14px; display:flex; gap:10px; align-items:flex-start;
+  }
+  .check-list li::before{content:"💗"; flex-shrink:0}
+
+  /* Encouragement banner between sections */
+  .cheer{
+    background:linear-gradient(135deg, #FFF1F7 0%, #FFF6E6 100%);
+    border:1px dashed var(--border-strong);
+    color:#7A2C56; padding:12px 16px; border-radius:14px; margin-bottom:18px;
+    font-size:13.8px; line-height:1.55; display:flex; gap:10px; align-items:center;
+  }
+  .cheer .emo{font-size:22px; flex-shrink:0}
+
+  /* Error */
+  .err{
+    color:#B11C5A; background:#FFE7EF; border:1px solid #FFC3D6;
+    padding:10px 14px; border-radius:12px; margin-top:14px;
+    font-size:13.8px;
+  }
+
+  /* Final summary */
+  .summary{display:grid; gap:10px; margin:20px 0}
+  .stat{
+    background:#FFF6FA; border:1px solid var(--border); border-radius:14px;
+    padding:12px 16px; display:flex; justify-content:space-between; align-items:center;
+  }
+  .stat b{color:var(--primary); font-size:18px; font-weight:800}
+
+  /* small */
+  .muted{color:var(--text-soft); font-size:13px}
+  .center{text-align:center}
+  .footer-note{margin-top:24px; text-align:center; color:var(--text-mute); font-size:12.5px}
+  .footer-note a{color:var(--primary); text-decoration:none}
+
+  /* tiny inline helper */
+  .nowrap{white-space:nowrap}
+  .row{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+  .row > .input{flex:1; min-width:120px}
+
+  /* Mobile tweak */
+  @media(max-width:480px){
+    .step-title{font-size:23px}
+    .scale button{font-size:13.5px; padding:9px 0; min-height:42px}
+    .card{padding:22px 18px}
+    .btn{padding:12px 18px; font-size:14.5px}
+  }
+
+  /* fade transition */
+  .step-enter{opacity:0; transform:translateY(8px)}
+  .step-active{opacity:1; transform:translateY(0); transition:opacity .35s ease, transform .35s ease}
+</style>
+</head>
+<body>
+<div class="deco b1"></div>
+<div class="deco b2"></div>
+<div class="deco b3"></div>
+
+<div class="app">
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-mark">B</div>
+      <div class="brand-text">
+        BDF 2026 · Khảo sát
+        <small>Phụ nữ kinh doanh số</small>
+      </div>
+    </div>
+    <span class="pill"><span class="dot"></span> Bảo mật tuyệt đối</span>
+  </div>
+
+  <div id="progressWrap" class="progress-wrap" style="display:none">
+    <div class="progress"><span id="progressBar"></span></div>
+    <div class="progress-meta">
+      <span>Bước <b id="stepNum">1</b> / <b id="stepTotal">22</b></span>
+      <span><b id="percent">0%</b> hoàn thành</span>
+    </div>
+  </div>
+
+  <div id="surveyRoot" class="card"></div>
+
+  <div class="footer-note">
+    © BDF 2026 · Mọi câu trả lời được lưu trữ ẩn danh và chỉ phục vụ mục đích nghiên cứu khoa học.
+    <br/>
+    <a href="#" id="adminLink" style="opacity:.6">Quản trị</a>
+  </div>
+</div>
+
+<script>
+/* ================================================================
+   SURVEY DEFINITION — Mã biến gắn liền với mỗi câu hỏi
+   ================================================================ */
+const SCALE5_AGREE = ['Hoàn toàn không biết','','','','Biết rất rõ'];
+const SCALE5_FREQ  = ['Không bao giờ','','','','Rất thường xuyên'];
+const SCALE7_AGREE = ['Hoàn toàn không','','','','','','Hoàn toàn đúng'];
+
+const SECTIONS = [
+  // ============ PHẦN 0 ============
+  { id:'p0', tag:'PHẦN 0', emoji:'🌸',
+    title:'Bắt đầu nhé!', sub:'Một vài thông tin chung để bắt đầu hành trình của bạn.',
+    questions:[
+      {code:'Q0_1', type:'radio', label:'Giới tính của bạn', num:'0.1', required:true,
+        options:[{v:1,l:'Nam'},{v:2,l:'Nữ'}]},
+      {code:'Q0_2', type:'radio', label:'Hoạt động chính của bạn là gì?', num:'0.2', required:true,
+        options:[
+          {v:1,l:'Bán hàng/sản phẩm trên sàn TMĐT (Shopee, Lazada, TikTok Shop)'},
+          {v:2,l:'Bán hàng qua mạng xã hội (Facebook, Zalo, Instagram, kênh cá nhân)'},
+          {v:3,l:'Livestream bán hàng'},
+          {v:4,l:'Sản xuất nội dung số có thu nhập (TikTok creator, YouTuber, blogger)'},
+          {v:5,l:'Khác', other:'Q0_2_other'}
+        ]},
+      {code:'Q0_3', type:'radio', label:'Bạn dành bao nhiêu thời gian cho hoạt động này?', num:'0.3', required:true,
+        options:[
+          {v:1,l:'Toàn thời gian (>30 giờ/tuần, là nguồn thu nhập chính)'},
+          {v:2,l:'Bán thời gian (15–30 giờ/tuần, thu nhập đáng kể)'},
+          {v:3,l:'Làm thêm (<15 giờ/tuần, thu nhập phụ)'}
+        ]},
+      {code:'Q0_4', type:'radio', label:'Bạn chủ yếu làm hoạt động này ở đâu?', num:'0.4', required:true,
+        options:[
+          {v:1,l:'Tại nhà, hoàn toàn'},
+          {v:2,l:'Phần lớn tại nhà, đôi khi ra ngoài'},
+          {v:3,l:'Chủ yếu di chuyển/ngoài đường'},
+          {v:4,l:'Có cửa hàng/văn phòng riêng'}
+        ]}
+    ]
+  },
+
+  // ============ PHẦN A (chia 2) ============
+  { id:'pA1', tag:'PHẦN A · 1/2', emoji:'💁‍♀️',
+    title:'Một chút về bạn', sub:'Những thông tin cá nhân cơ bản — chỉ dùng cho thống kê tổng hợp.',
+    questions:[
+      {code:'A1', type:'number', label:'Năm sinh', num:'A1', required:true, min:1940, max:2010, placeholder:'VD: 1990'},
+      {code:'A2', type:'radio', label:'Tình trạng hôn nhân', num:'A2', required:true,
+        options:[{v:1,l:'Độc thân'},{v:2,l:'Có gia đình (đã kết hôn / đang chung sống)'},{v:3,l:'Ly hôn / ly thân'},{v:4,l:'Goá'}]},
+      {code:'A3', type:'radio', label:'Trình độ học vấn cao nhất', num:'A3', required:true,
+        options:[{v:1,l:'THCS trở xuống'},{v:2,l:'THPT'},{v:3,l:'Trung cấp / Cao đẳng'},{v:4,l:'Đại học'},{v:5,l:'Sau đại học'}]},
+      {code:'A4', type:'radio', label:'Khu vực sinh sống', num:'A4', required:true,
+        options:[{v:1,l:'Thành thị (nội thành, thị trấn)'},{v:2,l:'Nông thôn'}]}
+    ]
+  },
+  { id:'pA2', tag:'PHẦN A · 2/2', emoji:'🌱',
+    title:'Hành trình của bạn', sub:'Một chút về quá trình bạn đến với kinh doanh số.',
+    questions:[
+      {code:'A5', type:'radio', label:'Bạn đã làm hoạt động này được bao lâu?', num:'A5', required:true,
+        options:[{v:1,l:'Dưới 6 tháng'},{v:2,l:'6–12 tháng'},{v:3,l:'1–2 năm'},{v:4,l:'2–5 năm'},{v:5,l:'Trên 5 năm'}]},
+      {code:'A6', type:'radio', label:'Trước khi làm hoạt động này, bạn là:', num:'A6', required:true,
+        options:[
+          {v:1,l:'Sinh viên'},{v:2,l:'Làm việc chính thức (có hợp đồng lao động)'},
+          {v:3,l:'Làm việc phi chính thức (không có hợp đồng)'},
+          {v:4,l:'Nội trợ / không đi làm'},{v:5,l:'Thất nghiệp'},
+          {v:6,l:'Đang nghỉ thai sản / chăm con nhỏ'},
+          {v:7,l:'Khác', other:'A6_other'}
+        ]},
+      {code:'A7', type:'radio', label:'So với công việc/thu nhập trước đây, thu nhập hiện tại từ nền tảng số:', num:'A7', required:true,
+        options:[
+          {v:1,l:'Thấp hơn nhiều'},{v:2,l:'Thấp hơn một chút'},{v:3,l:'Tương đương'},
+          {v:4,l:'Cao hơn một chút'},{v:5,l:'Cao hơn nhiều'},
+          {v:6,l:'Trước đây tôi không có thu nhập (sinh viên / nội trợ / thất nghiệp)'}
+        ]}
+    ]
+  },
+
+  // ============ PHẦN B (chia 4) ============
+  { id:'pB1', tag:'PHẦN B · 1/4', emoji:'🏡',
+    title:'Mái ấm của bạn', sub:'Một vài thông tin về gia đình bạn.',
+    questions:[
+      {code:'B1', type:'number', label:'Tổng số người trong hộ gia đình (gồm cả bạn)', num:'B1', required:true, min:1, max:30, suffix:'người'},
+      {code:'B2', type:'children-group', label:'Bạn có con không? Ghi số con theo nhóm tuổi:', num:'B2',
+        fields:[
+          {code:'B2_under6', label:'Con dưới 6 tuổi'},
+          {code:'B2_6_11',  label:'Con 6 – 11 tuổi'},
+          {code:'B2_12_17', label:'Con 12 – 17 tuổi'},
+          {code:'B2_over18',label:'Con từ 18 tuổi trở lên'}
+        ],
+        none:{code:'B2_none', label:'Tôi chưa có con'}},
+      {code:'B3', type:'yes-no-count', label:'Trong nhà có người già hoặc người ốm/khuyết tật bạn chăm sóc thường xuyên không?', num:'B3', required:true,
+        countCode:'B3_count', countLabel:'Số người'}
+    ]
+  },
+  { id:'pB2', tag:'PHẦN B · 2/4', emoji:'💑',
+    title:'Cùng nhau gánh vác', sub:'Tình hình kinh tế của gia đình và vai trò của bạn.',
+    questions:[
+      {code:'B4', type:'radio', label:'Tình trạng việc làm của bạn đời', num:'B4', required:true,
+        options:[
+          {v:1,l:'Tôi chưa có gia đình / sống một mình'},
+          {v:2,l:'Việc làm chính thức ổn định (có hợp đồng, đóng BHXH)'},
+          {v:3,l:'Việc làm phi chính thức / tự do'},
+          {v:4,l:'Cũng làm việc trên nền tảng số như tôi'},
+          {v:5,l:'Đang thất nghiệp'},{v:6,l:'Đã nghỉ hưu'},{v:7,l:'Khác'}
+        ]},
+      {code:'B5', type:'radio', label:'Tổng thu nhập hàng tháng của bạn đời và các thành viên khác (KHÔNG tính của bạn):', num:'B5', required:true,
+        options:[
+          {v:1,l:'Không có thu nhập'},{v:2,l:'Dưới 5 triệu VND'},{v:3,l:'5–10 triệu VND'},
+          {v:4,l:'10–20 triệu VND'},{v:5,l:'20–40 triệu VND'},{v:6,l:'Trên 40 triệu VND'},
+          {v:7,l:'Không muốn trả lời'}
+        ]},
+      {code:'B6', type:'radio', label:'Vai trò thu nhập của bạn trong gia đình:', num:'B6', required:true,
+        options:[
+          {v:1,l:'Là nguồn thu nhập chính / duy nhất'},
+          {v:2,l:'Đóng góp ngang với thành viên khác'},
+          {v:3,l:'Là khoản phụ thêm'},
+          {v:4,l:'Tôi sống một mình'}
+        ]},
+      {code:'B8', type:'radio', label:'Bạn có thuê người giúp việc nhà / chăm sóc con / người già không?', num:'B8', required:true,
+        options:[
+          {v:1,l:'Có, thuê toàn thời gian'},
+          {v:2,l:'Có, thuê theo giờ hoặc theo buổi'},
+          {v:3,l:'Không, vì không đủ chi phí'},
+          {v:4,l:'Không, vì gia đình tự lo được'},
+          {v:5,l:'Không có nhu cầu'}
+        ]}
+    ]
+  },
+  { id:'pB3', tag:'PHẦN B · 3/4', emoji:'🤝',
+    title:'Việc nhà — ai làm chính?',
+    sub:'Hãy đánh giá tương đối ai là người đảm nhận chính từng việc dưới đây.',
+    questions:[
+      {code:'B7', type:'matrix', num:'B7', required:true,
+        label:'Trong mỗi hoạt động sau, ai trong gia đình chủ yếu đảm nhận?',
+        legend:'<b>1</b> Tôi hoàn toàn · <b>2</b> Tôi chủ yếu · <b>3</b> Chia đều · <b>4</b> Người khác chủ yếu · <b>5</b> Người khác hoàn toàn',
+        scale:5,
+        rows:[
+          {code:'B7_1', label:'Nấu ăn hàng ngày'},
+          {code:'B7_2', label:'Dọn dẹp nhà cửa, giặt giũ'},
+          {code:'B7_3', label:'Chăm sóc con (cho ăn, tắm, ru ngủ)'},
+          {code:'B7_4', label:'Đưa đón con đi học, học cùng con'},
+          {code:'B7_5', label:'Chăm sóc khi con / người thân ốm'},
+          {code:'B7_6', label:'Mua sắm thực phẩm, đồ dùng gia đình'},
+          {code:'B7_7', label:'Quản lý tài chính, chi tiêu gia đình'}
+        ]}
+    ]
+  },
+  { id:'pB4', tag:'PHẦN B · 4/4', emoji:'💗',
+    title:'Chăm sóc chính bạn',
+    sub:'Trong 12 tháng qua, mức độ bạn thường xuyên trải qua các tình trạng sau ra sao?',
+    questions:[
+      {code:'B9', type:'matrix', num:'B9', required:true,
+        label:'Mức độ thường xuyên',
+        legend:'<b>1</b> Không bao giờ · <b>5</b> Rất thường xuyên',
+        scale:5,
+        rows:[
+          {code:'B9_1', label:'Mất ngủ / ngủ không đủ giấc do công việc'},
+          {code:'B9_2', label:'Cảm thấy kiệt sức về thể chất hoặc tinh thần'},
+          {code:'B9_3', label:'Bỏ bữa hoặc ăn không điều độ do bận việc'},
+          {code:'B9_4', label:'Không có thời gian khám sức khoẻ định kỳ / chăm sóc bản thân'}
+        ]}
+    ]
+  },
+
+  // ============ PHẦN C (chia 3) ============
+  { id:'pC1', tag:'PHẦN C · 1/3', emoji:'📱',
+    title:'Sân chơi số của bạn', sub:'Bạn đang kinh doanh trên những nền tảng nào và quy mô ra sao?',
+    questions:[
+      {code:'C1', type:'checkbox', label:'Bạn đang sử dụng những nền tảng nào?', help:'Có thể chọn nhiều', num:'C1', required:true,
+        options:[
+          {v:1,l:'Shopee / Shopee Live'},{v:2,l:'Lazada'},{v:3,l:'TikTok Shop / TikTok Live'},
+          {v:4,l:'Facebook (cá nhân / Group / Marketplace)'},{v:5,l:'Zalo'},{v:6,l:'Instagram'},
+          {v:7,l:'Upwork / Fiverr / Freelancer.com (freelance quốc tế)'},
+          {v:8,l:'YouTube creator (sáng tạo nội dung)'},
+          {v:9,l:'Khác', other:'C1_other'}
+        ]},
+      {code:'C2', type:'text', label:'Nền tảng MANG LẠI THU NHẬP NHIỀU NHẤT cho bạn là:', num:'C2', required:true, placeholder:'VD: Shopee, TikTok Shop…'},
+      {code:'C3', type:'radio', label:'Tỷ lệ thu nhập đến từ nền tảng chính khoảng:', num:'C3', required:true,
+        options:[
+          {v:1,l:'Dưới 30%'},{v:2,l:'30–50%'},{v:3,l:'50–70%'},
+          {v:4,l:'70–90%'},{v:5,l:'Trên 90% (gần như toàn bộ thu nhập)'}
+        ]},
+      {code:'C4', type:'radio', label:'Số đơn hàng / đơn việc trung bình mỗi tháng:', num:'C4', required:true,
+        options:[{v:1,l:'Dưới 20'},{v:2,l:'20–50'},{v:3,l:'50–100'},{v:4,l:'100–300'},{v:5,l:'Trên 300'}]},
+      {code:'C5', type:'radio', label:'Doanh thu / thu nhập gộp trung bình mỗi tháng từ hoạt động số:', num:'C5', required:true,
+        options:[
+          {v:1,l:'Dưới 5 triệu VND'},{v:2,l:'5–10 triệu VND'},{v:3,l:'10–20 triệu VND'},
+          {v:4,l:'20–40 triệu VND'},{v:5,l:'40–80 triệu VND'},{v:6,l:'Trên 80 triệu VND'}
+        ]}
+    ]
+  },
+  { id:'pC2', tag:'PHẦN C · 2/3', emoji:'📦',
+    title:'Sản phẩm & nhịp làm việc', sub:'Sản phẩm chính và cường độ làm việc của bạn.',
+    questions:[
+      {code:'C6', type:'radio', label:'Mặt hàng / dịch vụ chính (cho người bán hàng):', num:'C6', required:true,
+        options:[
+          {v:1,l:'Thực phẩm / đồ ăn / đồ uống'},
+          {v:2,l:'Thời trang / phụ kiện'},
+          {v:3,l:'Mỹ phẩm / chăm sóc sắc đẹp'},
+          {v:4,l:'Đồ gia dụng'},
+          {v:5,l:'Đồ trẻ em / mẹ và bé'},
+          {v:6,l:'Điện tử / công nghệ'},
+          {v:7,l:'Dịch vụ (làm đẹp, đào tạo, tư vấn...)'},
+          {v:8,l:'Khác', other:'C6_other'}
+        ]},
+      {code:'C7', type:'number', label:'Số ngày làm việc mỗi tuần', num:'C7', required:true, min:0, max:7, suffix:'ngày'},
+      {code:'C8', type:'number', label:'Trong các đợt cao điểm (sale lớn 11.11, 12.12, Tết...), số giờ trung bình bạn làm mỗi ngày', num:'C8', required:true, min:0, max:24, suffix:'giờ/ngày'}
+    ]
+  },
+  { id:'pC3', tag:'PHẦN C · 3/3', emoji:'🧾',
+    title:'Đăng ký & nguồn vốn', sub:'Pháp lý và tài chính đầu vào cho công việc của bạn.',
+    questions:[
+      {code:'C9', type:'radio', label:'Tình trạng đăng ký kinh doanh:', num:'C9', required:true,
+        options:[
+          {v:1,l:'Đã đăng ký doanh nghiệp'},
+          {v:2,l:'Đã đăng ký hộ kinh doanh'},
+          {v:3,l:'Chưa đăng ký, đang có ý định đăng ký'},
+          {v:4,l:'Chưa đăng ký, không có ý định đăng ký'},
+          {v:5,l:'Tôi là cá nhân làm việc tự do, không thuộc diện phải đăng ký'}
+        ]},
+      {code:'C10', type:'checkbox', label:'Nếu bạn CHƯA đăng ký kinh doanh, lý do chính là gì?', help:'Có thể chọn nhiều · Bỏ qua nếu đã đăng ký', num:'C10',
+        options:[
+          {v:1,l:'Thủ tục phức tạp, không biết bắt đầu từ đâu'},
+          {v:2,l:'Sợ phải đóng thuế cao'},
+          {v:3,l:'Doanh thu chưa đủ ngưỡng quy định'},
+          {v:4,l:'Sợ mất tính linh hoạt, bị quản lý nhiều hơn'},
+          {v:5,l:'Không thấy cần thiết / không thấy có lợi ích gì'},
+          {v:6,l:'Đã từng tìm hiểu nhưng thấy chi phí > lợi ích'},
+          {v:7,l:'Sợ ảnh hưởng đến các chính sách hỗ trợ khác (hộ nghèo, BHYT...)'},
+          {v:8,l:'Lý do khác', other:'C10_other'}
+        ]},
+      {code:'C11', type:'radio', label:'Tình trạng đóng Bảo hiểm xã hội:', num:'C11', required:true,
+        options:[
+          {v:1,l:'BHXH bắt buộc (do công ty/đơn vị đóng)'},
+          {v:2,l:'BHXH tự nguyện'},
+          {v:3,l:'Không đóng nhưng có dự định đóng'},
+          {v:4,l:'Không đóng, không có dự định'},
+          {v:5,l:'Tôi không nắm rõ về BHXH'}
+        ]},
+      {code:'C12', type:'radio', label:'Tài sản chính phục vụ kinh doanh (xe, mặt bằng, kho bãi…) đang đứng tên ai?', num:'C12', required:true,
+        options:[
+          {v:1,l:'Tôi đứng tên'},
+          {v:2,l:'Bạn đời đứng tên'},
+          {v:3,l:'Cha mẹ / người thân khác đứng tên'},
+          {v:4,l:'Đứng tên chung (bạn đời / người khác)'},
+          {v:5,l:'Tài sản đi thuê, không thuộc sở hữu'},
+          {v:6,l:'Không áp dụng (công việc của tôi không cần tài sản lớn)'}
+        ]},
+      {code:'C13', type:'checkbox', label:'Nguồn vốn ban đầu để khởi nghiệp / bắt đầu công việc số đến từ đâu?', help:'Có thể chọn nhiều', num:'C13', required:true,
+        options:[
+          {v:1,l:'Tiết kiệm cá nhân của tôi'},
+          {v:2,l:'Bạn đời / gia đình cho hoặc cho vay'},
+          {v:3,l:'Tiền cha mẹ / anh chị em ruột cho hoặc cho vay'},
+          {v:4,l:'Vay ngân hàng / tổ chức tín dụng chính thức'},
+          {v:5,l:'Vay từ chương trình tín dụng dành cho phụ nữ (Hội Phụ nữ, NHCSXH...)'},
+          {v:6,l:'Vay nóng / vay tín dụng tiêu dùng / app vay'},
+          {v:7,l:'Hầu như không cần vốn ban đầu'},
+          {v:8,l:'Khác', other:'C13_other'}
+        ]}
+    ]
+  },
+
+  // ============ PHẦN D ============
+  { id:'pD', tag:'PHẦN D', emoji:'💰',
+    title:'Bức tranh doanh thu', sub:'Nếu không nhớ chính xác, hãy ghi ước lượng gần đúng nhất.',
+    hint:'Tổng các tỷ lệ D1 + D2 + D3 + D4 + D5 nên xấp xỉ <b>100%</b>.',
+    questions:[
+      {code:'D1', type:'number', label:'Giá vốn hàng hoá nhập về (% doanh thu)', num:'D1', min:0, max:100, suffix:'%'},
+      {code:'D2', type:'number', label:'Phí nền tảng / hoa hồng sàn / phí đăng tin (% doanh thu)', num:'D2', min:0, max:100, suffix:'%'},
+      {code:'D3', type:'number', label:'Chi phí quảng cáo trên nền tảng (% doanh thu)', num:'D3', min:0, max:100, suffix:'%'},
+      {code:'D4', type:'number', label:'Chi phí khác (đóng gói, kho bãi, điện nước, dụng cụ...) (% doanh thu)', num:'D4', min:0, max:100, suffix:'%'},
+      {code:'D5', type:'number', label:'Lợi nhuận thuần ước tính (% doanh thu)', num:'D5', min:0, max:100, suffix:'%'},
+      {code:'D6', type:'scale', scale:7, label:'So với 12 tháng trước, lợi nhuận của bạn thay đổi như thế nào?', num:'D6', required:true,
+        labels:['Giảm rất nhiều','','','','','','Tăng rất nhiều']}
+    ]
+  },
+
+  // ============ PHẦN E (chia 2) ============
+  { id:'pE1', tag:'PHẦN E · 1/2', emoji:'⏰',
+    title:'24 giờ của bạn',
+    sub:'Phân bổ thời gian trung bình mỗi ngày. Tổng các mục nên xấp xỉ <b>24 giờ</b>.',
+    questions:[
+      {code:'E1', type:'number', label:'Tổng giờ làm việc số trung bình mỗi NGÀY', num:'E1', min:0, max:24, suffix:'giờ'},
+      {code:'E2', type:'number', label:'Tổng giờ chăm sóc gia đình / việc nhà mỗi NGÀY', num:'E2', min:0, max:24, suffix:'giờ'},
+      {code:'E3', type:'number', label:'Tổng giờ nghỉ ngơi / giải trí / sở thích cá nhân mỗi NGÀY', num:'E3', min:0, max:24, suffix:'giờ'},
+      {code:'E4', type:'number', label:'Tổng giờ ngủ trung bình mỗi NGÀY', num:'E4', min:0, max:24, suffix:'giờ'},
+      {code:'E5', type:'number', label:'Tổng giờ cho bản thân (ăn uống, vệ sinh, di chuyển cá nhân…) mỗi NGÀY', num:'E5', min:0, max:24, suffix:'giờ'}
+    ]
+  },
+  { id:'pE2', tag:'PHẦN E · 2/2', emoji:'⚖️',
+    title:'Quyền tự chủ & cân bằng',
+    sub:'Cho biết mức độ đồng ý của bạn với từng phát biểu (1 = Hoàn toàn không · 7 = Hoàn toàn đúng).',
+    questions:[
+      {code:'E6', type:'scale', scale:7, num:'E6', required:true,
+        label:'Tôi có thể chủ động chọn thời điểm bắt đầu và kết thúc công việc số mỗi ngày.', labels:SCALE7_AGREE},
+      {code:'E7', type:'scale', scale:7, num:'E7', required:true,
+        label:'Tôi thường phải làm việc cả buổi tối hoặc cuối tuần để đáp ứng yêu cầu của khách hàng / nền tảng.', labels:SCALE7_AGREE},
+      {code:'E8', type:'scale', scale:7, num:'E8', required:true,
+        label:'Công việc số lấn sang thời gian dành cho gia đình của tôi.', labels:SCALE7_AGREE},
+      {code:'E9', type:'scale', scale:7, num:'E9', required:true,
+        label:'Trách nhiệm gia đình lấn sang thời gian làm việc và làm giảm năng suất / thu nhập của tôi.', labels:SCALE7_AGREE},
+      {code:'E10', type:'scale', scale:7, num:'E10', required:true,
+        label:'Tổng thể, tôi có sự cân bằng giữa công việc và đời sống cá nhân / gia đình.', labels:SCALE7_AGREE}
+    ]
+  },
+
+  // ============ PHẦN F ============
+  { id:'pF', tag:'PHẦN F', emoji:'✨',
+    title:'Vì sao bạn chọn con đường này?',
+    sub:'Hãy chia sẻ những động cơ khiến bạn đến với kinh doanh số.',
+    questions:[
+      {code:'F1', type:'checkbox', label:'Lý do CHÍNH bạn chọn làm việc / kinh doanh tại nhà online', help:'Có thể chọn nhiều', num:'F1', required:true,
+        options:[
+          {v:1,l:'Để chăm con / chăm sóc gia đình'},
+          {v:2,l:'Linh hoạt thời gian, không bị ràng buộc giờ giấc'},
+          {v:3,l:'Không tìm được việc làm chính thức'},
+          {v:4,l:'Bị phân biệt đối xử / khó cạnh tranh ở nơi làm việc chính thức vì là phụ nữ'},
+          {v:5,l:'Thu nhập cao hơn các việc khác mà tôi có thể tiếp cận'},
+          {v:6,l:'Thích tự chủ, không thích làm thuê'},
+          {v:7,l:'Bạn đời / gia đình muốn tôi ở nhà'},
+          {v:8,l:'Sức khoẻ không cho phép đi làm xa nhà'},
+          {v:9,l:'Đang mang thai / nuôi con nhỏ nên không thể đi làm xa'},
+          {v:10,l:'Muốn theo đuổi đam mê / sở thích cá nhân'},
+          {v:11,l:'Bị thúc đẩy bởi xu hướng / thấy người khác thành công'},
+          {v:12,l:'Khác', other:'F1_other'}
+        ]},
+      {code:'F2', type:'radio', label:'Khi được hỏi "Bạn làm nghề gì?", bạn thường trả lời thế nào nhất?', num:'F2', required:true,
+        options:[
+          {v:1,l:'Tôi nội trợ / ở nhà chăm con (không kể việc bán hàng online)'},
+          {v:2,l:'Tôi bán hàng online / có cửa hàng online'},
+          {v:3,l:'Tôi kinh doanh / là chủ shop'},
+          {v:4,l:'Tôi là doanh nhân / chủ doanh nghiệp'},
+          {v:5,l:'Tôi là [nghề chuyên môn cụ thể: livestreamer, content creator, freelancer...]', other:'F2_other'},
+          {v:6,l:'Tôi không biết trả lời thế nào'}
+        ]},
+      {code:'F3', type:'radio', label:'Nếu có cơ hội đi làm việc chính thức bên ngoài với CÙNG mức thu nhập, bạn có chọn không?', num:'F3', required:true,
+        options:[
+          {v:1,l:'Có, chắc chắn chọn'},{v:2,l:'Có lẽ có'},{v:3,l:'Không chắc'},
+          {v:4,l:'Có lẽ không'},{v:5,l:'Không, dù thu nhập cao hơn cũng không'}
+        ]}
+    ]
+  },
+
+  // ============ PHẦN G ============
+  { id:'pG', tag:'PHẦN G', emoji:'👑',
+    title:'Tiếng nói trong gia đình',
+    sub:'Cho biết mức độ đồng ý với từng phát biểu (thang 1–7).',
+    questions:[
+      {code:'G1', type:'scale', scale:7, num:'G1', required:true,
+        label:'Trong các quyết định chi tiêu lớn của gia đình (mua nhà, mua xe, đầu tư, học tập của con), tiếng nói của tôi có trọng lượng.',
+        labels:['Tôi hoàn toàn không có tiếng nói','','','','','','Tôi là người quyết định chính']},
+      {code:'G2', type:'scale', scale:7, num:'G2', required:true,
+        label:'Bạn đời / người thân của tôi ủng hộ công việc số mà tôi đang làm.',
+        labels:['Hoàn toàn không ủng hộ','','','','','','Hoàn toàn ủng hộ']},
+      {code:'G3', type:'scale', scale:7, num:'G3', required:true,
+        label:'Bạn đời / người thân chia sẻ việc nhà và chăm sóc con cái để tôi có thời gian làm việc.',
+        labels:['Hoàn toàn không chia sẻ','','','','','','Chia sẻ ngang bằng']},
+      {code:'G4', type:'scale', scale:7, num:'G4', required:true,
+        label:'Thu nhập từ công việc số đã làm tăng tiếng nói và vị thế của tôi trong gia đình.',
+        labels:['Hoàn toàn không','','','','','','Tăng rất nhiều']},
+      {code:'G5', type:'scale', scale:7, num:'G5', required:true,
+        label:'Tôi tự quyết định cách chi tiêu thu nhập kiếm được, không cần xin phép bạn đời / gia đình.',
+        labels:['Hoàn toàn không','','','','','','Hoàn toàn tự quyết']},
+      {code:'G6', type:'scale', scale:7, num:'G6', required:true,
+        label:'Trong các quyết định liên quan đến công việc kinh doanh của tôi, tôi tự quyết định.',
+        labels:['Bạn đời / gia đình quyết định','','','','','','Tôi hoàn toàn tự quyết']},
+      {code:'G7', type:'scale', scale:7, num:'G7', required:true,
+        label:'Công việc kinh doanh số của tôi đã từng gây căng thẳng / xung đột với bạn đời / gia đình.',
+        labels:['Hoàn toàn không','','','','','','Rất thường xuyên']}
+    ]
+  },
+
+  // ============ PHẦN H ============
+  { id:'pH', tag:'PHẦN H', emoji:'📚',
+    title:'Hiểu biết pháp luật',
+    sub:'Cho biết mức độ bạn biết / cảm nhận với mỗi nội dung (thang 1–5).',
+    questions:[
+      {code:'H1', type:'scale', scale:5, num:'H1', required:true,
+        label:'Tôi biết về nghĩa vụ đăng ký kinh doanh đối với hoạt động hiện tại của mình.', labels:SCALE5_AGREE},
+      {code:'H2', type:'scale', scale:5, num:'H2', required:true,
+        label:'Tôi biết về nghĩa vụ kê khai và nộp thuế đối với thu nhập từ TMĐT (các nghị định và quy định mới về kê khai thuế qua sàn).', labels:SCALE5_AGREE},
+      {code:'H3', type:'scale', scale:5, num:'H3', required:true,
+        label:'Tôi biết về nghĩa vụ bảo vệ quyền lợi người tiêu dùng theo Luật Bảo vệ quyền lợi người tiêu dùng 2023.', labels:SCALE5_AGREE},
+      {code:'H4', type:'scale', scale:5, num:'H4', required:true,
+        label:'Tôi biết về nghĩa vụ bảo vệ dữ liệu cá nhân của khách hàng theo Nghị định 13/2023/NĐ-CP.', labels:SCALE5_AGREE},
+      {code:'H5', type:'scale', scale:5, num:'H5', required:true,
+        label:'Tôi biết về các quy định pháp luật bảo vệ quyền lợi của lao động nữ (thai sản, chống quấy rối, bình đẳng giới...).', labels:SCALE5_AGREE},
+      {code:'H6', type:'scale', scale:5, num:'H6', required:true,
+        label:'Tôi biết về Luật BHXH 2024 và các thay đổi liên quan đến BHXH tự nguyện cho lao động tự do / nền tảng.', labels:SCALE5_AGREE},
+      {code:'H7', type:'scale', scale:5, num:'H7', required:true,
+        label:'Tôi lo ngại bị cơ quan chức năng thanh tra, xử phạt hoặc nền tảng khoá tài khoản.',
+        labels:['Hoàn toàn không lo ngại','','','','Rất lo ngại']},
+      {code:'H8', type:'scale', scale:5, num:'H8', required:true,
+        label:'Tôi cảm thấy khung pháp luật hiện hành bảo vệ được quyền lợi của người làm công việc như tôi.',
+        labels:['Hoàn toàn không bảo vệ','','','','Bảo vệ rất tốt']},
+      {code:'H9', type:'scale', scale:5, num:'H9', required:true,
+        label:'Tôi cảm thấy khung pháp luật hiện hành bảo vệ được quyền lợi đặc thù của LAO ĐỘNG NỮ trên nền tảng số (thai sản, an toàn, chống quấy rối...).',
+        labels:['Hoàn toàn không bảo vệ','','','','Bảo vệ rất tốt']}
+    ]
+  },
+
+  // ============ PHẦN I (chia 3) ============
+  { id:'pI1', tag:'PHẦN I · 1/3', emoji:'🛡️',
+    title:'Hành vi pháp lý của bạn',
+    sub:'Bạn đã làm gì để bảo vệ quyền lợi của mình trong công việc?',
+    questions:[
+      {code:'I1', type:'radio', label:'Trong 12 tháng qua, bạn có kê khai và nộp thuế thu nhập từ hoạt động số không?', num:'I1', required:true,
+        options:[
+          {v:1,l:'Có, sàn TMĐT đã tự khấu trừ và nộp thay tôi'},
+          {v:2,l:'Có, tôi tự kê khai và nộp đầy đủ'},
+          {v:3,l:'Có, nhưng chỉ một phần (chưa khai hết doanh thu)'},
+          {v:4,l:'Không, tôi chưa kê khai'},
+          {v:5,l:'Không biết tôi có thuộc diện phải kê khai hay không'}
+        ]},
+      {code:'I2', type:'checkbox', label:'Khi gặp vấn đề trong công việc (bị quỵt tiền, khoá tài khoản, bị quấy rối, tranh chấp...), bạn thường làm gì?', help:'Có thể chọn nhiều', num:'I2', required:true,
+        options:[
+          {v:1,l:'Tự giải quyết / chấp nhận thiệt, không khiếu nại'},
+          {v:2,l:'Khiếu nại trực tiếp với nền tảng'},
+          {v:3,l:'Nhờ Hội Phụ nữ / công đoàn / tổ chức xã hội hỗ trợ'},
+          {v:4,l:'Đăng bài lên mạng xã hội để tạo áp lực dư luận'},
+          {v:5,l:'Nhờ cộng đồng người bán / nhóm Zalo, Facebook chia sẻ và hỗ trợ'},
+          {v:6,l:'Báo công an / tố cáo cơ quan chức năng'},
+          {v:7,l:'Liên hệ luật sư / tổ chức tư vấn pháp lý'},
+          {v:8,l:'Khởi kiện ra toà án'},
+          {v:9,l:'Tôi chưa từng gặp vấn đề nào lớn'}
+        ]}
+    ]
+  },
+  { id:'pI2', tag:'PHẦN I · 2/3', emoji:'🚧',
+    title:'Khó khăn & nguồn lực hỗ trợ',
+    sub:'Những rào cản khi bạn muốn bảo vệ quyền lợi và các chương trình hỗ trợ bạn đã tiếp cận.',
+    questions:[
+      {code:'I3', type:'checkbox', label:'Khi muốn tìm hiểu hoặc thực thi quyền lợi pháp lý, bạn gặp khó khăn nào?', help:'Có thể chọn nhiều', num:'I3', required:true,
+        options:[
+          {v:1,l:'Không biết tìm thông tin ở đâu'},
+          {v:2,l:'Không hiểu thủ tục pháp lý'},
+          {v:3,l:'Chi phí thuê luật sư / tư vấn quá cao'},
+          {v:4,l:'Sợ bị nền tảng / khách hàng trả thù'},
+          {v:5,l:'Sợ ảnh hưởng đến uy tín / công việc'},
+          {v:6,l:'Không tin tưởng vào hiệu quả của hệ thống pháp luật'},
+          {v:7,l:'Không có thời gian theo đuổi vụ việc'},
+          {v:8,l:'Cảm thấy là phụ nữ nên khó được lắng nghe / xem trọng'},
+          {v:9,l:'Tôi không gặp khó khăn nào'}
+        ]},
+      {code:'I4', type:'checkbox', label:'Bạn đã từng tham gia / tiếp cận chương trình hỗ trợ nào sau đây?', help:'Có thể chọn nhiều', num:'I4', required:true,
+        options:[
+          {v:1,l:'Vay vốn ưu đãi từ Hội Liên hiệp Phụ nữ'},
+          {v:2,l:'Vay vốn từ Ngân hàng Chính sách Xã hội'},
+          {v:3,l:'Đào tạo kỹ năng số / kinh doanh online của Hội Phụ nữ'},
+          {v:4,l:'Chương trình đào tạo / hỗ trợ của nền tảng (Shopee University, TikTok Academy...)'},
+          {v:5,l:'Chương trình đào tạo của các doanh nghiệp tư nhân'},
+          {v:6,l:'Hỗ trợ thuế / kế toán / tư vấn pháp luật miễn phí'},
+          {v:7,l:'Chương trình hỗ trợ DNNVV (SMEs) của nhà nước'},
+          {v:8,l:'Chưa từng tham gia / tiếp cận chương trình nào'}
+        ]}
+    ]
+  },
+  { id:'pI3', tag:'PHẦN I · 3/3', emoji:'💭',
+    title:'Trải nghiệm & mong đợi chính sách',
+    sub:'Trải nghiệm của bạn vì là phụ nữ, và mong đợi của bạn với chính sách.',
+    questions:[
+      {code:'I5', type:'matrix', num:'I5', required:true,
+        label:'Bạn cảm thấy bị đối xử khác biệt / bất lợi vì là phụ nữ trong các tình huống sau?',
+        legend:'<b>1</b> Không bao giờ · <b>5</b> Rất thường xuyên',
+        scale:5,
+        rows:[
+          {code:'I5_1', label:'Khi vay vốn ngân hàng / tổ chức tín dụng chính thức'},
+          {code:'I5_2', label:'Khi làm việc với cơ quan đăng ký kinh doanh / thuế'},
+          {code:'I5_3', label:'Khi đàm phán với nhà cung cấp / đối tác'},
+          {code:'I5_4', label:'Khi giao tiếp với khách hàng (đặc biệt nam giới)'},
+          {code:'I5_5', label:'Khi khiếu nại với nền tảng'},
+          {code:'I5_6', label:'Khi xuất hiện công khai (livestream, content)'}
+        ]},
+      {code:'I6', type:'checkbox', label:'Theo bạn, nhà nước nên ƯU TIÊN chính sách nào nhất cho lao động nữ trên nền tảng số?', help:'Chọn tối đa 3 ưu tiên cao nhất', num:'I6', required:true, max:3,
+        options:[
+          {v:1,l:'Mở rộng chế độ thai sản cho lao động nền tảng / tự do'},
+          {v:2,l:'BHXH tự nguyện ưu đãi (mức đóng thấp hơn, hỗ trợ đóng phí)'},
+          {v:3,l:'Quy định bắt buộc nền tảng phải có cơ chế khiếu nại minh bạch'},
+          {v:4,l:'Bảo vệ pháp lý chống quấy rối, đe doạ trên nền tảng số'},
+          {v:5,l:'Giảm thuế / miễn thuế cho hộ kinh doanh nhỏ do phụ nữ làm chủ'},
+          {v:6,l:'Tín dụng ưu đãi dành riêng cho phụ nữ kinh doanh số'},
+          {v:7,l:'Đào tạo kỹ năng số, kỹ năng kinh doanh miễn phí'},
+          {v:8,l:'Hỗ trợ dịch vụ chăm sóc trẻ em / người già (nhà trẻ công, viện dưỡng lão)'},
+          {v:9,l:'Quy định pháp luật rõ ràng về vị thế lao động trên nền tảng'},
+          {v:10,l:'Bảo vệ dữ liệu cá nhân, hình ảnh của người bán / livestreamer'},
+          {v:11,l:'Khác', other:'I6_other'}
+        ]}
+    ]
+  },
+
+  // ============ PHẦN K (chia 2) ============
+  { id:'pK1', tag:'PHẦN K · 1/2', emoji:'🩺',
+    title:'An sinh xã hội',
+    sub:'Bảo hiểm và tiết kiệm phòng rủi ro.',
+    questions:[
+      {code:'K1', type:'checkbox', label:'Bạn đang có loại bảo hiểm y tế nào?', help:'Có thể chọn nhiều', num:'K1', required:true,
+        options:[
+          {v:1,l:'BHYT bắt buộc (qua công ty / hộ nghèo / sinh viên...)'},
+          {v:2,l:'BHYT tự nguyện hộ gia đình'},
+          {v:3,l:'Bảo hiểm y tế tư nhân'},
+          {v:4,l:'Không có bất kỳ loại nào'}
+        ]},
+      {code:'K2', type:'checkbox', label:'Nếu bạn KHÔNG đóng BHXH, lý do chính là gì?', help:'Có thể chọn nhiều · Bỏ qua nếu đã đóng', num:'K2',
+        options:[
+          {v:1,l:'Mức đóng quá cao so với thu nhập'},
+          {v:2,l:'Không tin tưởng vào hệ thống BHXH'},
+          {v:3,l:'Thời gian đóng quá dài (15–20 năm) mới được hưởng lương hưu'},
+          {v:4,l:'Không biết cách đăng ký / thủ tục phức tạp'},
+          {v:5,l:'Đã có hình thức tiết kiệm / đầu tư khác'},
+          {v:6,l:'Khác', other:'K2_other'}
+        ]},
+      {code:'K3', type:'radio', label:'Bạn có khoản tiết kiệm phòng rủi ro (đủ trang trải 3 tháng không làm việc) không?', num:'K3', required:true,
+        options:[{v:1,l:'Có'},{v:2,l:'Có một phần'},{v:3,l:'Không'}]},
+      {code:'K4', type:'checkbox', label:'Khi bạn ốm, sinh con hoặc gặp rủi ro không làm việc được, ai hỗ trợ tài chính?', help:'Có thể chọn nhiều', num:'K4', required:true,
+        options:[
+          {v:1,l:'Bạn đời'},
+          {v:2,l:'Cha mẹ / người thân khác'},
+          {v:3,l:'Tiết kiệm cá nhân'},
+          {v:4,l:'BHXH (chế độ ốm đau / thai sản)'},
+          {v:5,l:'Vay mượn'},
+          {v:6,l:'Không có nguồn nào rõ ràng'}
+        ]}
+    ]
+  },
+  { id:'pK2', tag:'PHẦN K · 2/2', emoji:'🌷',
+    title:'Sức khoẻ sinh sản & rủi ro',
+    sub:'Lo lắng về tuổi già và ảnh hưởng của thai sản đến thu nhập.',
+    questions:[
+      {code:'K5', type:'scale', scale:5, num:'K5', required:true,
+        label:'Bạn có lo lắng về tuổi già / không có lương hưu không?',
+        labels:['Hoàn toàn không lo','','','','Rất lo lắng']},
+      {code:'K6', type:'radio', label:'Nếu bạn đã từng nghỉ thai sản / chăm con nhỏ trong khi làm công việc số, mức độ ảnh hưởng đến thu nhập là:', num:'K6', required:true,
+        options:[
+          {v:1,l:'Mất gần như toàn bộ thu nhập trong thời gian nghỉ'},
+          {v:2,l:'Mất một phần lớn thu nhập'},
+          {v:3,l:'Chỉ ảnh hưởng nhẹ'},
+          {v:4,l:'Không ảnh hưởng đáng kể (tôi vẫn làm được từ nhà)'},
+          {v:5,l:'Chưa từng nghỉ thai sản / chăm con trong thời gian làm kinh doanh số'}
+        ]},
+      {code:'K7', type:'radio', label:'Bạn có được hưởng chế độ thai sản từ BHXH trong lần sinh gần nhất không?', num:'K7', required:true,
+        options:[
+          {v:1,l:'Có, hưởng đầy đủ'},
+          {v:2,l:'Có, nhưng chỉ một phần'},
+          {v:3,l:'Không, vì không đủ điều kiện'},
+          {v:4,l:'Không, vì tôi không đóng BHXH'},
+          {v:5,l:'Không áp dụng (chưa sinh con trong giai đoạn này)'}
+        ]}
+    ]
+  },
+
+  // ============ PHẦN L ============
+  { id:'pL', tag:'PHẦN L', emoji:'🌟',
+    title:'Hài lòng & dự định tương lai',
+    sub:'Chặng cuối rồi! Cho biết mức độ đồng ý với từng phát biểu (thang 1–7).',
+    questions:[
+      {code:'L1', type:'scale', scale:7, num:'L1', required:true,
+        label:'Tổng thể, tôi hài lòng với công việc số hiện tại.',
+        labels:['Hoàn toàn không hài lòng','','','','','','Hoàn toàn hài lòng']},
+      {code:'L2', type:'scale', scale:7, num:'L2', required:true,
+        label:'Tôi hài lòng với mức thu nhập hiện tại từ công việc này.',
+        labels:['Hoàn toàn không hài lòng','','','','','','Hoàn toàn hài lòng']},
+      {code:'L3', type:'scale', scale:7, num:'L3', required:true,
+        label:'Tôi dự định sẽ tiếp tục làm công việc này trong 2 năm tới.',
+        labels:['Chắc chắn không','','','','','','Chắc chắn có']},
+      {code:'L4', type:'scale', scale:7, num:'L4', required:true,
+        label:'Tôi dự định mở rộng quy mô và đăng ký kinh doanh chính thức trong 12 tháng tới.',
+        labels:['Chắc chắn không','','','','','','Chắc chắn có']},
+      {code:'L5', type:'scale', scale:7, num:'L5', required:true,
+        label:'Tôi sẽ khuyến nghị người thân / bạn bè (đặc biệt là phụ nữ khác) tham gia hoạt động giống tôi.',
+        labels:['Chắc chắn không','','','','','','Chắc chắn có']}
+    ]
+  }
+];
+
+/* ================================================================
+   Encouragement banners shown above selected sections (by index)
+   ================================================================ */
+const CHEERS = {
+  3: { emo:'🌷', text:'Tuyệt vời! Bạn đã hoàn thành phần thông tin cá nhân. Tiếp theo là phần về gia đình của bạn.' },
+  7: { emo:'💪', text:'Bạn đang làm rất tốt! Sắp xong nửa chặng đường rồi. Giờ là phần về kinh doanh của bạn.' },
+  11:{ emo:'✨', text:'Quá nửa rồi đó! Hít sâu một hơi và tiếp tục cùng chúng tôi nhé.' },
+  15:{ emo:'☕', text:'Một ly trà ấm, vài câu nữa thôi — cảm ơn bạn vì sự kiên nhẫn của bạn.' },
+  19:{ emo:'🎀', text:'Chặng cuối đây rồi! Câu chuyện của bạn sẽ góp phần thúc đẩy chính sách tốt hơn cho phụ nữ.' }
+};
+
+/* ================================================================
+   CẤU HÌNH GỬI VỀ GOOGLE SHEETS (tuỳ chọn)
+   ----------------------------------------------------------------
+   Dán URL "Web App" của Google Apps Script vào đây sau khi deploy.
+   Xem hướng dẫn từng bước ở file HUONG_DAN_GOOGLE_SHEETS.md
+   Để trống chuỗi '' nếu chưa cấu hình — khảo sát vẫn chạy bình
+   thường, người dùng tự tải Excel.
+   ================================================================ */
+const SUBMIT_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyL8Vj4cnxslii6hijRbPiYA0JiGf3UzXgWwycM_ZWAkIQu70-Vc6dV8mJ8wPmH6MAy/exec';
+
+/* ================================================================
+   STATE & STORAGE
+   ================================================================ */
+const STORAGE_KEY    = 'bdf2026_draft_v1';
+const RESPONSES_KEY  = 'bdf2026_responses_v1';
+const TOTAL_STEPS    = SECTIONS.length;          // content steps only
+const VIEWS = ['welcome', ...SECTIONS.map(s => s.id), 'final'];
+
+let state = {
+  view: 'welcome',
+  answers: {}
+};
+
+function loadDraft(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw){
+      const obj = JSON.parse(raw);
+      if(obj && obj.answers) state.answers = obj.answers;
+      if(obj && obj.view) state.view = obj.view;
+    }
+  }catch(e){}
+}
+function saveDraft(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
+}
+function clearDraft(){ try{ localStorage.removeItem(STORAGE_KEY); }catch(e){} }
+
+function appendResponse(answers){
+  let list = [];
+  try{
+    const raw = localStorage.getItem(RESPONSES_KEY);
+    if(raw) list = JSON.parse(raw) || [];
+  }catch(e){ list = []; }
+  const row = Object.assign({
+    response_id: 'R'+Date.now()+'_'+Math.floor(Math.random()*9999),
+    submitted_at: new Date().toISOString()
+  }, answers);
+  list.push(row);
+  try{ localStorage.setItem(RESPONSES_KEY, JSON.stringify(list)); }catch(e){}
+  return row;
+}
+
+/* ================================================================
+   RENDER
+   ================================================================ */
+const root = document.getElementById('surveyRoot');
+const progressWrap = document.getElementById('progressWrap');
+const progressBar  = document.getElementById('progressBar');
+const stepNumEl    = document.getElementById('stepNum');
+const stepTotalEl  = document.getElementById('stepTotal');
+const percentEl    = document.getElementById('percent');
+
+stepTotalEl.textContent = TOTAL_STEPS;
+
+function viewIndex(){ return VIEWS.indexOf(state.view); }
+function currentSectionIndex(){
+  if(state.view === 'welcome' || state.view === 'final') return -1;
+  return SECTIONS.findIndex(s => s.id === state.view);
+}
+
+function setView(v){
+  state.view = v;
+  saveDraft();
+  render();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function setAnswer(code, value){
+  if(value === undefined || value === null || value === '' ||
+     (Array.isArray(value) && value.length===0)){
+    delete state.answers[code];
+  } else {
+    state.answers[code] = value;
+  }
+  saveDraft();
+}
+
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, m => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[m]));
+}
+
+/* --- Render question by type --- */
+function renderQuestion(q){
+  const A = state.answers;
+  const num = q.num ? `<span class="q-num">${escapeHtml(q.num)}</span>` : '';
+  const req = q.required ? ' <span class="required" title="Bắt buộc">*</span>' : '';
+  const help = q.help ? `<div class="q-help">${escapeHtml(q.help)}</div>` : '';
+  let body = '';
+
+  if(q.type === 'radio'){
+    const cur = A[q.code];
+    body = '<div class="choices">' + q.options.map(o => {
+      const selected = cur === o.v ? ' selected' : '';
+      const otherInput = o.other ?
+        `<input class="other-input" type="text" placeholder="Vui lòng ghi rõ..."
+           data-other="${o.other}" value="${escapeHtml(A[o.other] || '')}"/>` : '';
+      return `<label class="choice${selected}" data-q="${q.code}" data-v="${o.v}">
+        <input type="radio" name="${q.code}" value="${o.v}" ${cur===o.v?'checked':''}/>
+        <span>${escapeHtml(o.l)}</span>${otherInput}
+      </label>`;
+    }).join('') + '</div>';
+  }
+
+  else if(q.type === 'checkbox'){
+    const cur = Array.isArray(A[q.code]) ? A[q.code] : [];
+    const maxNote = q.max ? `<div class="q-help">Chọn tối đa ${q.max} mục.</div>` : '';
+    body = maxNote + '<div class="choices">' + q.options.map(o => {
+      const selected = cur.indexOf(o.v) !== -1 ? ' selected' : '';
+      const otherInput = o.other ?
+        `<input class="other-input" type="text" placeholder="Ghi rõ..."
+           data-other="${o.other}" value="${escapeHtml(A[o.other] || '')}"/>` : '';
+      return `<label class="choice${selected}" data-q="${q.code}" data-v="${o.v}" data-multi="1" ${q.max?`data-max="${q.max}"`:''}>
+        <input type="checkbox" value="${o.v}" ${cur.indexOf(o.v)!==-1?'checked':''}/>
+        <span>${escapeHtml(o.l)}</span>${otherInput}
+      </label>`;
+    }).join('') + '</div>';
+  }
+
+  else if(q.type === 'text'){
+    body = `<input class="input" type="text" data-q="${q.code}"
+        placeholder="${escapeHtml(q.placeholder || '')}" value="${escapeHtml(A[q.code] || '')}"/>`;
+  }
+
+  else if(q.type === 'number'){
+    const v = A[q.code] !== undefined ? A[q.code] : '';
+    const suffix = q.suffix ? `<span class="suffix">${escapeHtml(q.suffix)}</span>` : '';
+    body = `<div class="input-prefix">
+      <input class="input" type="number" data-q="${q.code}"
+        min="${q.min ?? ''}" max="${q.max ?? ''}"
+        placeholder="${escapeHtml(q.placeholder || '')}" value="${escapeHtml(v)}"/>
+      ${suffix}
+    </div>`;
+  }
+
+  else if(q.type === 'scale'){
+    const cur = A[q.code];
+    const n = q.scale || 5;
+    const left  = q.labels ? q.labels[0] : '';
+    const right = q.labels ? q.labels[q.labels.length-1] : '';
+    let btns = '';
+    for(let i=1;i<=n;i++){
+      btns += `<button type="button" data-scale="${q.code}" data-v="${i}" class="${cur===i?'on':''}">${i}</button>`;
+    }
+    body = `<div class="scale-wrap">
+      <div class="scale-labels"><span>${escapeHtml(left)}</span><span>${escapeHtml(right)}</span></div>
+      <div class="scale" style="--n:${n}">${btns}</div>
+    </div>`;
+  }
+
+  else if(q.type === 'matrix'){
+    const n = q.scale || 5;
+    const rows = q.rows.map(r => {
+      const cur = A[r.code];
+      let btns = '';
+      for(let i=1;i<=n;i++){
+        btns += `<button type="button" data-scale="${r.code}" data-v="${i}" class="${cur===i?'on':''}">${i}</button>`;
+      }
+      return `<div class="matrix-row">
+        <div class="matrix-row-label">${escapeHtml(r.label)}</div>
+        <div class="scale" style="--n:${n}">${btns}</div>
+      </div>`;
+    }).join('');
+    body = `<div class="matrix">
+      <div class="matrix-legend">${q.legend}</div>
+      ${rows}
+    </div>`;
+  }
+
+  else if(q.type === 'children-group'){
+    const noneCode = q.none.code;
+    const none = !!A[noneCode];
+    const fields = q.fields.map(f => {
+      const val = A[f.code] !== undefined ? A[f.code] : '';
+      return `<div class="row" style="margin-bottom:8px">
+        <label style="flex:1; min-width:170px; font-size:14px; color:var(--text)">${escapeHtml(f.label)}</label>
+        <div class="input-prefix" style="flex:0 0 160px">
+          <input class="input" type="number" min="0" max="20" data-q="${f.code}"
+            value="${escapeHtml(val)}" ${none?'disabled':''}/>
+          <span class="suffix">con</span>
+        </div>
+      </div>`;
+    }).join('');
+    body = `<div style="margin-top:10px">
+      ${fields}
+      <label class="choice${none?' selected':''}" style="margin-top:8px" data-q="${noneCode}" data-bool="1">
+        <input type="checkbox" ${none?'checked':''}/>
+        <span>${escapeHtml(q.none.label)}</span>
+      </label>
+    </div>`;
+  }
+
+  else if(q.type === 'yes-no-count'){
+    const cur = A[q.code];
+    const cnt = A[q.countCode] !== undefined ? A[q.countCode] : '';
+    body = `<div class="choices">
+      <label class="choice${cur===0?' selected':''}" data-q="${q.code}" data-v="0">
+        <input type="radio" name="${q.code}" value="0" ${cur===0?'checked':''}/>
+        <span>Không</span>
+      </label>
+      <label class="choice${cur===1?' selected':''}" data-q="${q.code}" data-v="1">
+        <input type="radio" name="${q.code}" value="1" ${cur===1?'checked':''}/>
+        <span>Có</span>
+      </label>
+      <div class="row" style="margin-top:6px ${cur===1?'':'opacity:.5;'}">
+        <label style="flex:1; min-width:140px; font-size:14px">${escapeHtml(q.countLabel)}</label>
+        <div class="input-prefix" style="flex:0 0 160px">
+          <input class="input" type="number" min="1" max="20" data-q="${q.countCode}" value="${escapeHtml(cnt)}" ${cur===1?'':'disabled'}/>
+          <span class="suffix">người</span>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  return `<div class="q" data-qid="${q.code}">
+    <div class="q-label">${num}${escapeHtml(q.label)}${req}</div>
+    ${help}
+    ${body}
+  </div>`;
+}
+
+/* --- Render an entire section step --- */
+function renderSection(section, idx){
+  const cheer = CHEERS[idx];
+  const cheerHtml = cheer ? `<div class="cheer"><span class="emo">${cheer.emo}</span><div>${escapeHtml(cheer.text)}</div></div>` : '';
+  const hintHtml = section.hint ? `<div class="hint">${section.hint}</div>` : '';
+  const subHtml = section.sub ? `<p class="step-sub">${section.sub}</p>` : '';
+  const questionsHtml = section.questions.map(renderQuestion).join('');
+
+  const isFirst = idx === 0;
+  const isLast  = idx === SECTIONS.length - 1;
+
+  root.innerHTML = `
+    ${cheerHtml}
+    <div class="section-tag"><span class="emoji">${section.emoji || '🌸'}</span> ${escapeHtml(section.tag)}</div>
+    <h2 class="step-title">${escapeHtml(section.title)}</h2>
+    ${subHtml}
+    ${hintHtml}
+    <div class="step-active">${questionsHtml}</div>
+    <div id="errBox"></div>
+    <div class="nav">
+      ${isFirst ? '<button class="btn btn-ghost" id="backToWelcome">← Quay về trang đầu</button>' :
+                  '<button class="btn btn-ghost" id="prevBtn">← Quay lại</button>'}
+      <button class="btn btn-primary" id="nextBtn">
+        ${isLast ? 'Hoàn thành 🎉' : 'Tiếp tục →'}
+      </button>
+    </div>
+  `;
+  attachSectionHandlers(section, idx);
+}
+
+function renderWelcome(){
+  progressWrap.style.display = 'none';
+  root.innerHTML = `
+    <div class="hero">
+      <div class="hero-mark">🌸</div>
+      <h1>Phụ nữ Kinh doanh số tại Việt Nam</h1>
+      <p class="hero-lead">
+        Câu chuyện của bạn — về <b>động cơ, vị thế</b> trong gia đình, và những <b>khoảng trống pháp lý</b> bạn gặp phải —
+        sẽ giúp đề xuất chính sách bảo vệ tốt hơn cho hàng triệu phụ nữ kinh doanh trên Shopee, TikTok, Facebook, Grab, Upwork, livestream…
+      </p>
+      <div class="features">
+        <div class="feature"><div class="icon">⏱️</div><b>Khoảng 12–15 phút</b><span>Chia thành các bước ngắn, có thể tạm dừng và quay lại sau.</span></div>
+        <div class="feature"><div class="icon">🔒</div><b>Bảo mật tuyệt đối</b><span>Không thu thập danh tính, không chia sẻ ra ngoài nghiên cứu.</span></div>
+        <div class="feature"><div class="icon">💗</div><b>Vì phụ nữ Việt</b><span>Mỗi câu trả lời là một tiếng nói cho chính sách tốt hơn.</span></div>
+      </div>
+      <ul class="check-list">
+        <li>Bạn có thể trả lời trên điện thoại — tiến độ tự lưu lại.</li>
+        <li>Mọi thông tin sẽ được mã hoá và sử dụng dưới dạng tổng hợp.</li>
+        <li>Kết thúc khảo sát, bạn có thể tải file Excel kết quả của riêng mình.</li>
+      </ul>
+      <button class="btn btn-primary btn-large" id="startBtn">Bắt đầu khảo sát 🌷</button>
+      ${Object.keys(state.answers).length ? `<div class="muted" style="margin-top:14px">
+        Bạn có bản nháp đang dang dở. Bấm "Bắt đầu" để tiếp tục từ chỗ đã dừng,
+        hoặc <a href="#" id="resetDraft" style="color:var(--primary)">làm mới</a>.
+      </div>` : ''}
+    </div>
+  `;
+  document.getElementById('startBtn').addEventListener('click', () => {
+    // resume to last viewed if applicable
+    if(state.view && state.view !== 'welcome' && state.view !== 'final' && VIEWS.indexOf(state.view)>=0){
+      setView(state.view);
+    } else {
+      setView(SECTIONS[0].id);
+    }
+  });
+  const r = document.getElementById('resetDraft');
+  if(r) r.addEventListener('click', (e) => {
+    e.preventDefault();
+    if(confirm('Bạn có chắc muốn xoá bản nháp và bắt đầu lại?')){
+      state.answers = {}; state.view='welcome'; clearDraft(); render();
+    }
+  });
+}
+
+async function submitToServer(row){
+  if(!SUBMIT_ENDPOINT) return {ok:false, skipped:true};
+  try{
+    const payload = {
+      type: 'response',
+      version: 'v2.0',
+      columns: CODEBOOK.map(c => c.code),
+      data: flattenAnswers(row)
+    };
+    const resp = await fetch(SUBMIT_ENDPOINT, {
+      method: 'POST',
+      headers: {'Content-Type': 'text/plain;charset=utf-8'},
+      body: JSON.stringify(payload),
+      redirect: 'follow'
+    });
+    if(resp.type === 'opaque'){
+      return {ok:true, opaque:true};
+    }
+    const text = await resp.text();
+    try{ return JSON.parse(text); }
+    catch(e){ return {ok: resp.ok, raw:text}; }
+  }catch(err){
+    return {ok:false, error: String(err && err.message || err)};
+  }
+}
+
+function markSubmitted(responseId){
+  try{
+    const raw = localStorage.getItem(RESPONSES_KEY);
+    const list = raw ? JSON.parse(raw) : [];
+    const idx = list.findIndex(r => r.response_id === responseId);
+    if(idx !== -1){ list[idx]._submitted = true; localStorage.setItem(RESPONSES_KEY, JSON.stringify(list)); }
+  }catch(e){}
+}
+
+async function attemptSubmit(row){
+  const statusEl = document.getElementById('submitStatus');
+  if(!statusEl) return;
+  statusEl.style.cssText = '';
+  statusEl.className = 'cheer';
+  statusEl.innerHTML = `<span class="emo">📤</span><div>Đang gửi câu trả lời của bạn về máy chủ nghiên cứu...</div>`;
+
+  const result = await submitToServer(row);
+  if(result.ok){
+    markSubmitted(row.response_id);
+    statusEl.className = 'cheer';
+    statusEl.style.cssText = 'background:linear-gradient(135deg, #E0F4EB 0%, #F0FAF5 100%); border-color:#7AC4A2; color:#1F5C40;';
+    statusEl.innerHTML = `<span class="emo">✅</span><div><b>Đã ghi nhận thành công!</b> Câu trả lời của bạn đã được gửi về hệ thống nghiên cứu. Cảm ơn bạn rất nhiều!</div>`;
+  } else {
+    statusEl.className = 'cheer';
+    statusEl.style.cssText = 'background:#FFF4E5; border-color:#FFB088; color:#7A4623;';
+    statusEl.innerHTML = `<span class="emo">⚠️</span><div>Câu trả lời của bạn đã được <b>lưu cục bộ</b> nhưng <b>chưa gửi được</b> lên máy chủ${result.error?` (${escapeHtml(result.error)})`:''}. Hãy bấm <b>"Tải Excel"</b> bên dưới và gửi file cho nhóm nghiên cứu, hoặc thử gửi lại.<div style="margin-top:8px"><button class="btn btn-ghost" id="retrySubmit" style="padding:8px 16px; font-size:13px">↻ Thử gửi lại</button></div></div>`;
+    const r = document.getElementById('retrySubmit');
+    if(r) r.addEventListener('click', () => attemptSubmit(row));
+  }
+}
+
+function renderFinal(){
+  progressWrap.style.display = 'block';
+  progressBar.style.width = '100%';
+  stepNumEl.textContent = TOTAL_STEPS;
+  percentEl.textContent = '100%';
+
+  // Persist this response locally (always)
+  const row = appendResponse(state.answers);
+  const allCount = (function(){
+    try{ return (JSON.parse(localStorage.getItem(RESPONSES_KEY) || '[]')||[]).length; }catch(e){return 1;}
+  })();
+
+  const statusHtml = SUBMIT_ENDPOINT
+    ? `<div id="submitStatus" class="cheer" style="margin:14px auto 6px; max-width:560px"><span class="emo">📤</span><div>Đang chuẩn bị gửi câu trả lời...</div></div>`
+    : '';
+
+  root.innerHTML = `
+    <div class="hero">
+      <div class="hero-mark">🎉</div>
+      <h1>Cảm ơn bạn rất nhiều!</h1>
+      <p class="hero-lead">
+        Câu trả lời của bạn vừa được ghi nhận. Đây là đóng góp <b>vô cùng quý giá</b> cho nghiên cứu BDF 2026 về phụ nữ kinh doanh số tại Việt Nam.
+      </p>
+      ${statusHtml}
+      <div class="summary">
+        <div class="stat"><span>Mã phản hồi của bạn</span><b style="font-size:14px; color:var(--text); font-family:monospace">${row.response_id}</b></div>
+        <div class="stat"><span>Số câu hỏi đã trả lời</span><b>${Object.keys(state.answers).length}</b></div>
+        <div class="stat"><span>Thời điểm hoàn thành</span><b style="font-size:13px; color:var(--text)">${new Date(row.submitted_at).toLocaleString('vi-VN')}</b></div>
+      </div>
+      <p class="muted">Bạn có thể tải về file Excel câu trả lời của mình (kèm mã biến và codebook) để lưu hoặc gửi cho nhóm nghiên cứu.</p>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:14px">
+        <button class="btn btn-primary" id="dlMine">⬇️ Tải Excel — câu trả lời của tôi</button>
+        <button class="btn btn-ghost" id="newRespondent">Làm lại từ đầu</button>
+      </div>
+      <div class="muted" style="margin-top:16px; font-size:12px">
+        Đã có ${allCount} phản hồi được lưu trên thiết bị này.
+        ${allCount>1 ? `<button class="btn btn-ghost" id="dlAll" style="margin-left:6px; padding:6px 12px; font-size:12.5px">Tải Excel — tất cả phản hồi</button>` : ''}
+      </div>
+    </div>
+  `;
+
+  document.getElementById('dlMine').addEventListener('click', () => exportExcel([row], `BDF2026_${row.response_id}.xlsx`));
+  const dlAll = document.getElementById('dlAll');
+  if(dlAll) dlAll.addEventListener('click', () => {
+    let list = [];
+    try{ list = JSON.parse(localStorage.getItem(RESPONSES_KEY) || '[]') || []; }catch(e){}
+    exportExcel(list, `BDF2026_all_${list.length}_responses_${todayStamp()}.xlsx`);
+  });
+  document.getElementById('newRespondent').addEventListener('click', () => {
+    if(confirm('Bắt đầu khảo sát mới? (Phản hồi của bạn đã được lưu ở trên).')){
+      state.answers = {}; state.view = 'welcome'; clearDraft(); render();
+    }
+  });
+
+  // Kick off submission if endpoint configured
+  if(SUBMIT_ENDPOINT) attemptSubmit(row);
+}
+
+function todayStamp(){
+  const d = new Date();
+  const z = n => String(n).padStart(2,'0');
+  return `${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}`;
+}
+
+/* --- main render --- */
+function render(){
+  if(state.view === 'welcome'){
+    renderWelcome();
+    return;
+  }
+  if(state.view === 'final'){
+    renderFinal();
+    return;
+  }
+  const idx = currentSectionIndex();
+  const sec = SECTIONS[idx];
+  if(!sec){ setView('welcome'); return; }
+  progressWrap.style.display = 'block';
+  const pct = Math.round(((idx+1)/TOTAL_STEPS)*100);
+  progressBar.style.width = pct + '%';
+  stepNumEl.textContent = idx+1;
+  percentEl.textContent = pct + '%';
+  renderSection(sec, idx);
+}
+
+/* ================================================================
+   Event handlers
+   ================================================================ */
+function attachSectionHandlers(section, idx){
+  // Single-choice (radio) labels
+  root.querySelectorAll('label.choice[data-v]:not([data-multi])').forEach(el => {
+    el.addEventListener('click', (e) => {
+      if(e.target.tagName === 'INPUT' && e.target.type === 'text') return; // other input click
+      const q = el.dataset.q;
+      const v = parseInt(el.dataset.v, 10);
+      setAnswer(q, v);
+      // visually select within group
+      root.querySelectorAll(`label.choice[data-q="${q}"]`).forEach(l => l.classList.remove('selected'));
+      el.classList.add('selected');
+      const rb = el.querySelector('input[type=radio]'); if(rb) rb.checked = true;
+      // handle yes-no-count special: if Q=B3, toggle count input
+      handleConditional(section);
+    });
+  });
+  // Multi-choice (checkbox) labels
+  root.querySelectorAll('label.choice[data-multi]').forEach(el => {
+    el.addEventListener('click', (e) => {
+      if(e.target.tagName === 'INPUT' && e.target.type === 'text') return;
+      e.preventDefault();
+      const q = el.dataset.q;
+      const v = parseInt(el.dataset.v, 10);
+      const max = el.dataset.max ? parseInt(el.dataset.max,10) : null;
+      let arr = Array.isArray(state.answers[q]) ? state.answers[q].slice() : [];
+      const pos = arr.indexOf(v);
+      if(pos !== -1){ arr.splice(pos,1); }
+      else {
+        if(max && arr.length >= max){
+          flashMaxError(el.parentElement, max);
+          return;
+        }
+        arr.push(v);
+      }
+      setAnswer(q, arr);
+      el.classList.toggle('selected', arr.indexOf(v)!==-1);
+      const cb = el.querySelector('input[type=checkbox]'); if(cb) cb.checked = arr.indexOf(v)!==-1;
+    });
+  });
+  // Bool standalone checkbox (children none)
+  root.querySelectorAll('label.choice[data-bool]').forEach(el => {
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      const q = el.dataset.q;
+      const newVal = !state.answers[q];
+      setAnswer(q, newVal ? 1 : 0);
+      el.classList.toggle('selected', newVal);
+      const cb = el.querySelector('input[type=checkbox]'); if(cb) cb.checked = newVal;
+      // Disable/enable kid count inputs in same q
+      handleConditional(section);
+    });
+  });
+  // Other text inputs
+  root.querySelectorAll('input.other-input').forEach(el => {
+    el.addEventListener('input', () => {
+      setAnswer(el.dataset.other, el.value.trim());
+    });
+    el.addEventListener('click', e => e.stopPropagation());
+  });
+  // Text / number inputs
+  root.querySelectorAll('input.input[data-q], textarea.textarea[data-q]').forEach(el => {
+    el.addEventListener('input', () => {
+      const code = el.dataset.q;
+      let val = el.value;
+      if(el.type === 'number'){
+        if(val === '' || val === null){ setAnswer(code, undefined); return; }
+        val = Number(val);
+        if(Number.isNaN(val)){ setAnswer(code, undefined); return; }
+      }
+      setAnswer(code, val);
+    });
+  });
+  // Scale buttons
+  root.querySelectorAll('button[data-scale]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const code = btn.dataset.scale;
+      const v = parseInt(btn.dataset.v, 10);
+      setAnswer(code, v);
+      btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('on'));
+      btn.classList.add('on');
+    });
+  });
+
+  // Apply conditional state immediately
+  handleConditional(section);
+
+  // Nav
+  const backBtn = document.getElementById('backToWelcome');
+  if(backBtn) backBtn.addEventListener('click', () => setView('welcome'));
+  const prev = document.getElementById('prevBtn');
+  if(prev) prev.addEventListener('click', () => {
+    setView(SECTIONS[idx-1].id);
+  });
+  document.getElementById('nextBtn').addEventListener('click', () => {
+    const err = validateSection(section);
+    if(err){
+      const box = document.getElementById('errBox');
+      box.innerHTML = `<div class="err">${escapeHtml(err)}</div>`;
+      const firstMissing = root.querySelector(`[data-qid="${err.code || ''}"]`);
+      if(firstMissing) firstMissing.scrollIntoView({behavior:'smooth', block:'center'});
+      return;
+    }
+    if(idx === SECTIONS.length-1){
+      setView('final');
+      clearDraft();
+    } else {
+      setView(SECTIONS[idx+1].id);
+    }
+  });
+}
+
+function flashMaxError(container, max){
+  const old = container.querySelector('.max-warn');
+  if(old) old.remove();
+  const w = document.createElement('div');
+  w.className = 'err max-warn';
+  w.textContent = `Bạn chỉ có thể chọn tối đa ${max} mục.`;
+  container.parentElement.insertBefore(w, container.nextSibling);
+  setTimeout(() => w.remove(), 2200);
+}
+
+function handleConditional(section){
+  // B2: if none checked, disable child counts
+  const b2 = section.questions.find(q => q.type==='children-group');
+  if(b2){
+    const none = !!state.answers[b2.none.code];
+    b2.fields.forEach(f => {
+      const inp = root.querySelector(`input[data-q="${f.code}"]`);
+      if(inp){
+        inp.disabled = none;
+        if(none){ inp.value=''; setAnswer(f.code, undefined); }
+      }
+    });
+  }
+  // B3 yes/no/count
+  const b3 = section.questions.find(q => q.type==='yes-no-count');
+  if(b3){
+    const cur = state.answers[b3.code];
+    const inp = root.querySelector(`input[data-q="${b3.countCode}"]`);
+    if(inp){
+      const enabled = cur === 1;
+      inp.disabled = !enabled;
+      if(!enabled){ inp.value=''; setAnswer(b3.countCode, undefined); }
+    }
+  }
+}
+
+/* ================================================================
+   Validation
+   ================================================================ */
+function validateSection(section){
+  for(const q of section.questions){
+    const a = state.answers[q.code];
+
+    if(q.type === 'radio' && q.required){
+      if(a === undefined || a === null) return 'Vui lòng trả lời câu ' + (q.num || q.code) + '.';
+      // "other" needs text
+      const opt = q.options.find(o => o.v === a);
+      if(opt && opt.other && (!state.answers[opt.other] || !String(state.answers[opt.other]).trim())){
+        return 'Vui lòng ghi rõ ở mục "Khác" tại câu ' + (q.num || q.code) + '.';
+      }
+    }
+
+    if(q.type === 'checkbox' && q.required){
+      if(!Array.isArray(a) || a.length === 0)
+        return 'Vui lòng chọn ít nhất một mục cho câu ' + (q.num || q.code) + '.';
+      const otherOpt = q.options.find(o => o.other && a.indexOf(o.v) !== -1);
+      if(otherOpt && (!state.answers[otherOpt.other] || !String(state.answers[otherOpt.other]).trim())){
+        return 'Vui lòng ghi rõ ở mục "Khác" tại câu ' + (q.num || q.code) + '.';
+      }
+    }
+
+    if((q.type === 'text' || q.type === 'number') && q.required){
+      if(a === undefined || a === null || a === '')
+        return 'Vui lòng nhập câu ' + (q.num || q.code) + '.';
+      if(q.type === 'number'){
+        if(q.min !== undefined && a < q.min) return `Giá trị câu ${q.num || q.code} phải ≥ ${q.min}.`;
+        if(q.max !== undefined && a > q.max) return `Giá trị câu ${q.num || q.code} phải ≤ ${q.max}.`;
+      }
+    }
+
+    if(q.type === 'scale' && q.required){
+      if(!a) return 'Vui lòng chọn mức cho câu ' + (q.num || q.code) + '.';
+    }
+
+    if(q.type === 'matrix' && q.required){
+      for(const r of q.rows){
+        if(!state.answers[r.code])
+          return 'Vui lòng đánh giá đủ các dòng ở câu ' + (q.num || q.code) + '.';
+      }
+    }
+
+    if(q.type === 'children-group'){
+      const none = !!state.answers[q.none.code];
+      if(!none){
+        const sum = q.fields.reduce((s,f) => s + (Number(state.answers[f.code]) || 0), 0);
+        // Allow 0 if user is filling later, but at least require choosing none or some number
+        const filledAny = q.fields.some(f => state.answers[f.code] !== undefined && state.answers[f.code] !== '');
+        if(!filledAny) return 'Vui lòng ghi số con theo nhóm tuổi, hoặc chọn "Tôi chưa có con".';
+      }
+    }
+
+    if(q.type === 'yes-no-count' && q.required){
+      const cur = state.answers[q.code];
+      if(cur === undefined || cur === null) return 'Vui lòng trả lời câu ' + (q.num || q.code) + '.';
+      if(cur === 1 && !state.answers[q.countCode]) return 'Vui lòng ghi số người ở câu ' + (q.num || q.code) + '.';
+    }
+  }
+  return null;
+}
+
+/* ================================================================
+   EXCEL EXPORT
+   ================================================================ */
+
+// Codebook: ordered list of all variable codes, with section + label + type
+const CODEBOOK = (function(){
+  const list = [];
+  list.push({code:'response_id', section:'META', label:'Mã phản hồi', type:'meta'});
+  list.push({code:'submitted_at', section:'META', label:'Thời điểm hoàn thành', type:'meta'});
+  SECTIONS.forEach(s => {
+    s.questions.forEach(q => {
+      if(q.type === 'radio' || q.type === 'scale' || q.type === 'text' || q.type === 'number' || q.type === 'yes-no-count'){
+        list.push({code:q.code, section:s.tag, label:q.label, type:q.type, options:q.options, scale:q.scale});
+        if(q.type === 'yes-no-count') list.push({code:q.countCode, section:s.tag, label:q.label+' — số người', type:'number'});
+        if(q.options){
+          q.options.forEach(o => { if(o.other) list.push({code:o.other, section:s.tag, label:q.label+' — ghi rõ', type:'text'}); });
+        }
+      } else if(q.type === 'checkbox'){
+        q.options.forEach(o => {
+          list.push({code:q.code+'_'+o.v, section:s.tag, label:`${q.label} → ${o.l}`, type:'binary'});
+          if(o.other) list.push({code:o.other, section:s.tag, label:q.label+' — ghi rõ', type:'text'});
+        });
+      } else if(q.type === 'matrix'){
+        q.rows.forEach(r => list.push({code:r.code, section:s.tag, label:`${q.label} — ${r.label}`, type:'scale', scale:q.scale}));
+      } else if(q.type === 'children-group'){
+        q.fields.forEach(f => list.push({code:f.code, section:s.tag, label:`${q.label} — ${f.label}`, type:'number'}));
+        list.push({code:q.none.code, section:s.tag, label:`${q.label} — ${q.none.label}`, type:'binary'});
+      }
+    });
+  });
+  return list;
+})();
+
+function flattenAnswers(answersRow){
+  const out = {};
+  CODEBOOK.forEach(c => {
+    out[c.code] = '';
+  });
+  out.response_id = answersRow.response_id || '';
+  out.submitted_at = answersRow.submitted_at || '';
+
+  SECTIONS.forEach(s => {
+    s.questions.forEach(q => {
+      const v = answersRow[q.code];
+      if(q.type === 'radio' || q.type === 'scale' || q.type === 'text' || q.type === 'number'){
+        out[q.code] = (v !== undefined && v !== null) ? v : '';
+        if(q.options){
+          q.options.forEach(o => { if(o.other) out[o.other] = answersRow[o.other] || ''; });
+        }
+      } else if(q.type === 'yes-no-count'){
+        out[q.code] = (v !== undefined && v !== null) ? v : '';
+        out[q.countCode] = (answersRow[q.countCode] !== undefined && answersRow[q.countCode] !== null) ? answersRow[q.countCode] : '';
+      } else if(q.type === 'checkbox'){
+        const arr = Array.isArray(v) ? v : [];
+        q.options.forEach(o => {
+          out[q.code+'_'+o.v] = arr.indexOf(o.v) !== -1 ? 1 : 0;
+          if(o.other) out[o.other] = answersRow[o.other] || '';
+        });
+      } else if(q.type === 'matrix'){
+        q.rows.forEach(r => out[r.code] = (answersRow[r.code] !== undefined && answersRow[r.code] !== null) ? answersRow[r.code] : '');
+      } else if(q.type === 'children-group'){
+        q.fields.forEach(f => out[f.code] = (answersRow[f.code] !== undefined && answersRow[f.code] !== null) ? answersRow[f.code] : '');
+        out[q.none.code] = answersRow[q.none.code] ? 1 : 0;
+      }
+    });
+  });
+  return out;
+}
+
+function exportExcel(responses, filename){
+  if(typeof XLSX === 'undefined'){
+    alert('Không tải được thư viện Excel. Hãy thử lại với kết nối internet.');
+    return;
+  }
+  const headers = CODEBOOK.map(c => c.code);
+  const rows = responses.map(r => {
+    const flat = flattenAnswers(r);
+    return headers.map(h => flat[h]);
+  });
+
+  // Sheet 1: Data
+  const dataAOA = [headers, ...rows];
+  const wsData = XLSX.utils.aoa_to_sheet(dataAOA);
+
+  // Sheet 2: Codebook
+  const codebookHeader = ['Mã biến','Phần','Loại câu hỏi','Thang điểm','Câu hỏi','Phương án trả lời'];
+  const cbRows = CODEBOOK.map(c => {
+    let opts = '';
+    if(c.options){
+      opts = c.options.map(o => `${o.v} = ${o.l}`).join(' | ');
+    } else if(c.type === 'scale' && c.scale){
+      opts = `1..${c.scale}`;
+    } else if(c.type === 'binary'){
+      opts = '0 = Không chọn | 1 = Có chọn';
+    } else if(c.code === 'B3'){
+      opts = '0 = Không | 1 = Có';
+    }
+    return [c.code, c.section, c.type, c.scale || '', c.label, opts];
+  });
+  const wsCB = XLSX.utils.aoa_to_sheet([codebookHeader, ...cbRows]);
+  // Column widths
+  wsCB['!cols'] = [{wch:16},{wch:14},{wch:12},{wch:10},{wch:60},{wch:60}];
+  wsData['!cols'] = headers.map(h => ({wch: Math.max(10, Math.min(h.length+2, 18))}));
+
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, wsData, 'Data');
+  XLSX.utils.book_append_sheet(wb, wsCB,   'Codebook');
+  XLSX.writeFile(wb, filename || 'BDF2026_responses.xlsx');
+}
+
+/* ================================================================
+   Admin panel (hidden) — view & export all responses
+   ================================================================ */
+function openAdmin(){
+  let list = [];
+  try{ list = JSON.parse(localStorage.getItem(RESPONSES_KEY) || '[]') || []; }catch(e){}
+  progressWrap.style.display = 'none';
+  root.innerHTML = `
+    <div class="section-tag">🔐 Trang quản trị</div>
+    <h2 class="step-title">Tổng hợp phản hồi</h2>
+    <p class="step-sub">Hiện đang lưu trữ <b>${list.length}</b> phản hồi trên thiết bị này.</p>
+    <div class="summary">
+      ${list.map(r => `<div class="stat">
+        <span style="font-family:monospace; font-size:12.5px">${escapeHtml(r.response_id||'?')}</span>
+        <b style="font-size:13px; color:var(--text)">${new Date(r.submitted_at||0).toLocaleString('vi-VN')}</b>
+      </div>`).join('') || '<p class="muted">Chưa có phản hồi nào.</p>'}
+    </div>
+    <div class="nav">
+      <button class="btn btn-ghost" id="adminBack">← Về trang đầu</button>
+      <div style="display:flex; gap:8px">
+        <button class="btn btn-ghost" id="adminClear">Xoá toàn bộ</button>
+        <button class="btn btn-primary" id="adminDl" ${list.length===0?'disabled':''}>⬇️ Tải Excel tổng hợp</button>
+      </div>
+    </div>
+  `;
+  document.getElementById('adminBack').addEventListener('click', () => setView('welcome'));
+  document.getElementById('adminDl').addEventListener('click', () => {
+    exportExcel(list, `BDF2026_all_${list.length}_responses_${todayStamp()}.xlsx`);
+  });
+  document.getElementById('adminClear').addEventListener('click', () => {
+    if(confirm(`Xoá toàn bộ ${list.length} phản hồi đã lưu trên thiết bị này? Hành động này không thể hoàn tác.`)){
+      try{ localStorage.removeItem(RESPONSES_KEY); }catch(e){}
+      openAdmin();
+    }
+  });
+}
+
+document.getElementById('adminLink').addEventListener('click', (e) => {
+  e.preventDefault();
+  openAdmin();
+});
+
+// Trigger admin via Ctrl/Cmd+Shift+A
+document.addEventListener('keydown', (e) => {
+  if((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'A' || e.key === 'a')){
+    e.preventDefault();
+    openAdmin();
+  }
+});
+
+/* ================================================================
+   INIT
+   ================================================================ */
+loadDraft();
+// If user reloads mid-survey, return to welcome (they can resume)
+if(state.view !== 'welcome' && state.view !== 'final' && VIEWS.indexOf(state.view) === -1){
+  state.view = 'welcome';
+}
+render();
+</script>
+</body>
+</html>
